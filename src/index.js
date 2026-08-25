@@ -20,7 +20,8 @@ async function startServer() {
             console.log(`Server is running on http://localhost:${PORT}`)
         })
     } catch (e) {
-        console.log("Something went wrong with Connection to DB", e.message)
+        console.error("Critical Failure: Could not start server due to DB connection failure.", e.message);
+        process.exit(1);
     }
 }
 startServer()
